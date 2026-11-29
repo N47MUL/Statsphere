@@ -234,6 +234,38 @@ body.is-home .stat.in:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 
 body.is-home .homegrid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){body.is-home .homegrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){body.is-home .homegrid{grid-template-columns:1fr}}
+body.is-home .homegrid{perspective:1100px}
+body.is-home .homegrid .card{padding:22px;border-radius:18px;border:1px solid #d6ebf7;background:linear-gradient(160deg,#fff 0%,#f0f9ff 100%);transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #bfe3f6,0 5px 0 #a5d3ec,0 12px 22px rgba(2,132,199,.18)}
+body.is-home .homegrid .card.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+body.is-home .homegrid .card.in:hover{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));border-color:#0ea5e9;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #9fd4f0,0 6px 0 #7cc2e6,0 22px 34px rgba(2,132,199,.28)}
+body.is-home .homegrid .card.press,body.is-home .stat.press{transform:perspective(900px) translateY(4px) scale(.98)!important;transition-duration:.08s;
+  box-shadow:0 1px 0 #fff inset,0 1px 0 #a5d3ec,0 4px 8px rgba(2,132,199,.2)}
+body.is-home .homegrid .card::after{background:#0ea5e9}
+body.is-home .homegrid .card h3,body.is-home .homegrid .card p{transform:translateZ(18px)}
+body.is-home .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;margin-bottom:12px;transition:transform .3s;transform:translateZ(34px);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -3px 0 rgba(0,0,0,.08) inset,0 8px 14px rgba(2,132,199,.22)}
+body.is-home .ico svg{width:38px;height:38px;filter:drop-shadow(0 2px 2px rgba(3,105,161,.3))}
+body.is-home .card:hover .ico{transform:translateZ(46px) rotate(-8deg) scale(1.1)}
+body.is-home .homegrid .card:nth-child(5n+1) .ico{background:linear-gradient(145deg,#e0f2fe,#bae6fd)}
+body.is-home .homegrid .card:nth-child(5n+2) .ico{background:linear-gradient(145deg,#ede9fe,#ddd6fe)}
+body.is-home .homegrid .card:nth-child(5n+3) .ico{background:linear-gradient(145deg,#fef3c7,#fde68a)}
+body.is-home .homegrid .card:nth-child(5n+4) .ico{background:linear-gradient(145deg,#fce7f3,#fbcfe8)}
+body.is-home .homegrid .card:nth-child(5n) .ico{background:linear-gradient(145deg,#dcfce7,#bbf7d0)}
+body.is-home main .btn:not(.alt){background:linear-gradient(135deg,var(--acc),var(--acc-d));color:#fff}
+body.is-home main .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.cg-actions{margin:12px 0 4px}
+
+/* HOME cards: interactive */
+body.is-home .stats .stat,body.is-home .homegrid .card{opacity:0;transform:translateY(18px);transition:opacity .5s var(--d,0ms),transform .5s var(--d,0ms),box-shadow .2s,border-color .2s}
+body.is-home .stats .stat.in,body.is-home .homegrid .card.in{opacity:1;transform:none}
+body.is-home .stat{border-top-color:#0ea5e9;cursor:default;position:relative;background:linear-gradient(180deg,#f0f9ff,#fff)}
+body.is-home .stat b{color:#0284c7}
+body.is-home .stat.in:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 28px rgba(2,132,199,.22);border-color:#0ea5e9}
+body.is-home .homegrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){body.is-home .homegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){body.is-home .homegrid{grid-template-columns:1fr}}
 body.is-home .homegrid .card{padding:22px;border-radius:16px}
 body.is-home .homegrid .card.in:hover{transform:translateY(-6px);border-color:#0ea5e9;box-shadow:0 16px 32px rgba(2,132,199,.22)}
 body.is-home .homegrid .card.press,body.is-home .stat.press{transform:scale(.97)!important;transition-duration:.08s}
@@ -248,7 +280,7 @@ body.is-home .homegrid .card:nth-child(5) .ico{background:#dcfce7}
 body.is-home .homegrid .card:nth-child(6) .ico{background:#ffedd5}
 body.is-home main .btn:not(.alt){background:#0ea5e9}
 body.is-home main .hero h1 span{background:linear-gradient(90deg,#0ea5e9,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(prefers-reduced-motion:reduce){body.is-home .stats .stat,body.is-home .homegrid .card{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.is-home .stats .stat,body.is-home .homegrid .card{opacity:1;transform:none!important;transition:none}body.is-home .ico,body.is-home .homegrid .card h3,body.is-home .homegrid .card p{transform:none!important}}
 
 /* keep nav on one row beside the logo (desktop) */
 @media(min-width:1501px){

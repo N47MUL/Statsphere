@@ -11,7 +11,6 @@ const LIBRARY = [
       { name: "Principles of Statistics", drive: "https://drive.google.com/drive/folders/1h3ZO6MUq2Rv-4sLTyk-m_SHbLYeQDfbd" },
       { name: "Basic Algebra", drive: "https://drive.google.com/drive/folders/1EtS1onBAkLvZRddFcw4F5UbjdH_KtMyu" },
       { name: "English Language", drive: "https://drive.google.com/drive/folders/1iMc0JswGzCV7vUYOeoFVoxLHuTgRRTS2" },
-      { name: "History of the Emergence of Independent Bangladesh", drive: "" },
       { name: "TT and Semester Final Questions", drive: "https://drive.google.com/drive/folders/1y9w9VsuvKpwypr4P5eV64fN35DgpATbF", note: "TT = Term Test" } ] },
     { code: "1-2", folder: "1-2 by N@sir", drive: "", courses: [
       { name: "Introduction to Probability", drive: "https://drive.google.com/drive/folders/124933o5QxByMVlJatydeCBh9z7GMY40P" },
@@ -57,13 +56,12 @@ const LIBRARY = [
       { name: "Applied Statistics", drive: "https://drive.google.com/drive/folders/1fwGiPlTyrBMH3Kp60_KRytbpHPLQQDHf" },
       { name: "Design and Analysis of Experiments II", drive: "https://drive.google.com/drive/folders/1vCqxGJ_QdiA-k7QoDFG-wrA7X3B6fmI4" },
       { name: "Sampling Techniques II", drive: "https://drive.google.com/drive/folders/1i9zsS3by2DCNQ-myKCedXxNeAFlOtogz" },
-      { name: "Previous Questions", drive: "https://drive.google.com/drive/folders/18CVj7E2cTsaUrjSItADnIYSBfcaTsNKi" },
-      { name: "TT and Semester Final Questions", drive: "", note: "TT = Term Test" } ] },
+      { name: "TT and Semester Final Questions", drive: "https://drive.google.com/drive/folders/18CVj7E2cTsaUrjSItADnIYSBfcaTsNKi", note: "TT = Term Test" } ] },
     { code: "4-2", folder: "4-2 by N@sir", drive: "", courses: [
       { name: "Multivariate Analysis", drive: "https://drive.google.com/drive/folders/1yCjiemDzQcpZVDLYqfHcIcuV166rBJKr" },
       { name: "Biostatistics and Epidemiology", drive: "https://drive.google.com/drive/folders/1icyF0XQwZA4L5AnBNNPDNqNZMZ8Vz94x" },
       { name: "Generalized Linear Models", drive: "https://drive.google.com/drive/folders/1leXYs0EmiIOwaWGtoCKLoIyAwgytRM9E" },
       { name: "Research Methodology", drive: "https://drive.google.com/drive/folders/14r2acnKZN7RjyxoeBENSCxpVlxSoxHHI" },
       { name: "Research Project", drive: "" },
-      { name: "TT and Semester Final Questions", drive: "", note: "TT = Term Test" } ] } ] }
+      { name: "TT and Semester Final Questions", drive: "https://drive.google.com/drive/folders/1nMfzbtaE5OZc0EWg_AbNoOeWW5-c-mvG", note: "TT = Term Test" } ] } ] }
 ];

@@ -73,14 +73,6 @@ PRACTICE.push(
  { q:"What makes a good thesis statement?", a:"A single clear, arguable sentence stating the paper's main claim and scope, for example: \"Spaced practice improves exam performance more than last-minute revision.\"" },
  { q:"What should an abstract contain?", a:"A short summary of the <b>purpose, method, main results and conclusion</b> (typically 150–250 words), written after the paper is complete." }
 ]},
-{ id:"hist", name:"History of the Emergence of Independent Bangladesh (conceptual)", items:[
- { q:"When and why is 21 February observed as a national day?", a:"On <b>21 February 1952</b> students and citizens of Dhaka protested for Bangla as a state language and several were killed by police fire. The day is now International Mother Language Day (UNESCO, 1999)." },
- { q:"What was the Six-Point Programme?", a:"Presented by <b>Sheikh Mujibur Rahman in 1966</b> in Lahore, it demanded autonomy for East Pakistan: federal parliamentary government, only defence and foreign affairs with the centre, separate currency, taxation by the provinces, separate foreign-exchange accounts and a militia for East Pakistan." },
- { q:"What was the importance of the 1970 election?", a:"The Awami League won <b>160 of the 162 general seats</b> in East Pakistan and a majority in the National Assembly, but power was not transferred, which led to the non-cooperation movement of March 1971." },
- { q:"What is the importance of 7 March 1971?", a:"Sheikh Mujibur Rahman's speech at the Race Course Ground declared: <i>\"The struggle this time is for freedom, the struggle this time is for independence\"</i>, guiding the non-cooperation movement and the liberation struggle." },
- { q:"Write the key dates: Declaration of Independence, formation of the Mujibnagar government and Victory Day.", a:"Independence declared <b>26 March 1971</b>; Mujibnagar government sworn in <b>17 April 1971</b>; Victory Day <b>16 December 1971</b>." },
- { q:"When was the Constitution of Bangladesh adopted, and when did it come into effect?", a:"Adopted on <b>4 November 1972</b>; effective from <b>16 December 1972</b>." }
-]},
 { id:"rm", name:"Research Methodology (conceptual)", items:[
  { q:"Distinguish between a research problem, objective and hypothesis.", a:"The <b>problem</b> is the question or gap to be studied; <b>objectives</b> state what the study will do about it; a <b>hypothesis</b> is a testable statement of the expected relationship between variables." },
  { q:"Differentiate between qualitative and quantitative research with examples.", a:"Quantitative research measures variables numerically and tests hypotheses (e.g. a survey of exam scores). Qualitative research explores meanings and experiences in words (e.g. interviews on why students drop out)." },

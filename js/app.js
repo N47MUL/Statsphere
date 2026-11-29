@@ -17,7 +17,7 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 (function () {
   const m = [];
   PRACTICE.forEach(e => { const f = m.find(x => x.id === e.id); if (f) f.items = f.items.concat(e.items); else m.push({ id: e.id, name: e.name, items: e.items.slice() }); });
-  const order = ["pos","alg","ip","st1","spss","calc1","la","eng","aw","hist","pd","tos","stata","calc","micro","reg","nm","real","macro","db","doe","inf","sim","lp","stoch","dem","sas","reg2","es","as","doe2","st2","mva","bio","glm","rm"];
+  const order = ["pos","alg","ip","st1","spss","calc1","la","eng","aw","pd","tos","stata","calc","micro","reg","nm","real","macro","db","doe","inf","sim","lp","stoch","dem","sas","reg2","es","as","doe2","st2","mva","bio","glm","rm"];
   const r = id => order.includes(id) ? order.indexOf(id) : 99;
   m.sort((a, b) => r(a.id) - r(b.id));
   PRACTICE.splice(0, PRACTICE.length, ...m);

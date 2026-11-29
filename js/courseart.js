@@ -47,7 +47,6 @@ const COURSE_ART = (function () {
   };
   m.eng = `<path d="M6 10h36a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H22l-9 7v-7H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="${B}" fill-opacity=".2" stroke="${B}" stroke-width="2.4" stroke-linejoin="round"/>` + txt("Aa", A, 24, 29, 17);
   m.aw = `<path d="M10 6h22l8 8v28H10z" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 20h18M16 26h18M16 32h10" stroke="${B}" stroke-width="2.2" stroke-linecap="round"/><path d="M30 44l12-18 3 2-12 18-4 2z" fill="${Y}" stroke="#c98a14" stroke-width="1.6" stroke-linejoin="round"/>`;
-  m.hist = `<path d="M6 40h36M10 40V20M20 40V20M28 40V20M38 40V20M6 20h36L24 7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 7L6 20h36z" fill="${A}" fill-opacity=".3"/>`;
   return m;
 })();
 function courseArt(id, cls) {

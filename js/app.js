@@ -122,6 +122,26 @@ function addSearch(parts) {
 }
 
 /* ---------- HOME ---------- */
+/* Home cards: one per navigator option (icons are reused from the nav bar) */
+function homeCards() {
+  const HOME_DESC = {
+  "#/library": "Notes, slides, books and past questions for every course, organised by year and semester.",
+  "#/curriculum": "All 8 semesters: every course with its type and credit, plus semester totals.",
+  "#/cgpa": "Work out your semester GPA and running CGPA in a few taps.",
+  "#/routine": "Your weekly class schedule at a glance.",
+  "#/topics": "Clear, exam-focused explanations with formulas and examples.",
+  "#/prevq": "Past question papers for each course, ready to open.",
+  "#/quizzes": "Auto-graded quizzes with instant score and explanations.",
+  "#/mocks": "Timed 20-question mock tests, grouped by semester.",
+  "#/practice": "Practice problems with hide/show answers.",
+  "#/about": "What StatSphere offers, and who made it."
+};
+  return [...document.querySelectorAll("#nav a")].filter(a => HOME_DESC[a.getAttribute("href")]).map(a => {
+    const h = a.getAttribute("href"), ico = a.querySelector("i"), name = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim();
+    return `<a class="card" href="${h}"><div class="ico">${ico ? ico.innerHTML : ""}</div><h3>${name}</h3><p>${HOME_DESC[h]}</p></a>`;
+  }).join("");
+}
+
 function home() {
   const c = siteCounts();
   app.innerHTML = `
@@ -141,13 +161,7 @@ function home() {
     <div class="stat"><b data-count="${c.qs}">0</b><span>Quiz questions</span></div>
   </div>
   <div class="grid homegrid">
-    <a class="card" href="#/library"><div class="ico"><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><path d="M16 8c-3-2-8-2-12-1v18c4-1 9-1 12 1 3-2 8-2 12-1V7c-4-1-9-1-12 1z" fill="#fff" stroke="#0369a1" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8v18" stroke="#0369a1" stroke-width="1.4"/><rect x="6.5" y="17" width="2.2" height="5" fill="#0ea5e9"/><rect x="10" y="13.5" width="2.2" height="8.5" fill="#0284c7"/><rect x="13.3" y="19" width="1.6" height="3" fill="#7dd3fc"/><path d="M18.5 22c1.5 0 2-7 4.2-7s2.7 7 4.2 7" fill="none" stroke="#0284c7" stroke-width="1.6"/><path d="M18.5 22.2h8.5" stroke="#0369a1" stroke-width="1"/><circle cx="16" cy="4.2" r="2.4" fill="#0ea5e9"/><path d="M13.8 4.2h4.4M16 2v4.4" stroke="#fff" stroke-width=".7"/></svg></div><h3>Resource Library</h3><p>Notes, slides, books and past questions for every course, organised by year and semester.</p></a>
-    <a class="card" href="#/curriculum"><div class="ico">📋</div><h3>Curriculum</h3><p>All 8 semesters: every course with its type and credit, plus semester totals.</p></a>
-    <a class="card" href="#/topics"><div class="ico"><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect x="3" y="3" width="21" height="25" rx="2" fill="#fff" stroke="#0369a1" stroke-width="1.6"/><path d="M6 8h9M6 11h6" stroke="#7dd3fc" stroke-width="1.4"/><path d="M5.5 22c3 0 3-9 7-9s4 9 7 9" fill="none" stroke="#0284c7" stroke-width="1.8"/><path d="M5 22.5h15" stroke="#0369a1" stroke-width="1.2"/><circle cx="21" cy="19" r="6" fill="#e0f2fe" fill-opacity=".75" stroke="#0ea5e9" stroke-width="2.2"/><path d="M25.3 23.3l5 5" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/><path d="M17.5 21.5c1.5 0 1.5-4 3.5-4s2 4 3.5 4" fill="none" stroke="#0284c7" stroke-width="1.3"/></svg></div><h3>Topic Explanations</h3><p>Clear, exam-focused explanations with formulas and examples.</p></a>
-    <a class="card" href="#/quizzes"><div class="ico"><svg viewBox="6 1 20 31" width="30" height="38" aria-hidden="true"><circle cx="16" cy="18" r="6" fill="#f5c28b"/><path d="M9 31c0-6 3-8 7-8s7 2 7 8z" fill="#0ea5e9"/><path d="M10 16c0-6 12-6 12 0-3-2-9-2-12 0z" fill="#475569"/><circle cx="14" cy="18" r=".9" fill="#0b2540"/><circle cx="18" cy="18" r=".9" fill="#0b2540"/><path d="M14.5 21.2q1.5 1 3 0" stroke="#0b2540" fill="none" stroke-width=".9"/><text x="16" y="10" text-anchor="middle" font-size="14" font-weight="800" fill="#0284c7" font-family="Arial,sans-serif">?</text></svg></div><h3>Quiz</h3><p>Auto-graded quizzes with instant score and explanations.</p></a>
-    <a class="card" href="#/practice"><div class="ico"><svg viewBox="4 3 26 26" width="38" height="38" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="#f5c28b"/><path d="M7 8.5l5-3 5 3-5 2.5z" fill="#0369a1"/><path d="M6 15c1-3 4-4 6-4s5 1 6 4v4H6z" fill="#0ea5e9"/><path d="M18 16l5-1 1 3-6 2z" fill="#f5c28b"/><rect x="15" y="16" width="14" height="3" rx="1" fill="#92400e"/><rect x="17" y="19" width="2" height="9" fill="#92400e"/><rect x="26" y="19" width="2" height="9" fill="#92400e"/><rect x="19" y="12" width="7" height="4" rx=".5" fill="#fff" stroke="#0369a1" stroke-width="1"/><rect x="6" y="19" width="10" height="3" rx="1" fill="#475569"/><rect x="8" y="22" width="2.5" height="6" fill="#475569"/></svg></div><h3>Practice</h3><p>Practice problems with hide/show answers.</p></a>
-    <a class="card" href="#/mocks"><div class="ico"><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect x="3" y="3" width="19" height="26" rx="2" fill="#fff" stroke="#0369a1" stroke-width="1.6"/><path d="M7 9h11M7 13h8" stroke="#7dd3fc" stroke-width="1.5"/><path d="M7 18h5" stroke="#0284c7" stroke-width="1.5"/><circle cx="23" cy="21.5" r="7.5" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.4"/><circle cx="23" cy="21.5" r="5.3" fill="#fff"/><path d="M23 18v3.8l2.5 1.5" stroke="#0369a1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12.5h4" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Mock Tests</h3><p>Timed 20-question mock tests, grouped by semester.</p></a>
-    <a class="card" href="#/about"><div class="ico">👤</div><h3>About</h3><p>What StatSphere offers, and who made it.</p></a>
+    ${homeCards()}
   </div>`;
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in");
@@ -158,6 +172,12 @@ function home() {
   }), { threshold: .3 }) : null;
   app.querySelectorAll(".stat, .homegrid .card").forEach((el, i) => { el.style.setProperty("--d", (i % 4) * 90 + "ms"); io ? io.observe(el) : (el.classList.add("in"), el.querySelector("b[data-count]") && (el.querySelector("b").textContent = el.querySelector("b").dataset.count)); });
   app.querySelectorAll(".homegrid .card, .stat").forEach(el => el.addEventListener("pointerdown", () => el.classList.add("press")));
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    app.querySelectorAll(".homegrid .card").forEach(el => {
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg"); el.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 8 + "deg"); });
+      el.addEventListener("pointerleave", () => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); });
+    });
+  }
   document.addEventListener("pointerup", () => app.querySelectorAll(".press").forEach(el => el.classList.remove("press")), { once: true });
 }
 

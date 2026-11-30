@@ -366,3 +366,24 @@ body,.top,.card,.stat,details,.modal{transition:background-color .3s,color .3s,b
 :root[data-theme=dark] body.is-home .homegrid .card:nth-child(5n+3) .ico{background:linear-gradient(145deg,#5b4a1b,#756022)}
 :root[data-theme=dark] body.is-home .homegrid .card:nth-child(5n+4) .ico{background:linear-gradient(145deg,#5c2a47,#763659)}
 :root[data-theme=dark] body.is-home .homegrid .card:nth-child(5n) .ico{background:linear-gradient(145deg,#1d4d37,#25644a)}
+
+/* ---- CLASS ROUTINE (semester-wise) ---- */
+.rt-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.rt-tabs{margin-top:12px}
+.rt-title{margin:22px 0 4px}
+.rt-sum{margin:10px 0 6px}
+.rt-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin:16px 0}
+.rt-day{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+.rt-day h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 14px;background:var(--deep);color:var(--acc);font-size:1.05rem}
+.rt-day.today{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.rt-today{background:var(--acc);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:1px 10px;border-radius:20px}
+.rt-slot{display:grid;grid-template-columns:106px 1fr auto;gap:10px;align-items:start;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.rt-time{font-weight:700;font-size:.88rem;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.rt-code{font-size:.74rem;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.rt-code .ty{margin-left:4px;font-size:.68rem;padding:0 8px}
+.rt-name{font-weight:600;line-height:1.35}
+.rt-teacher{font-size:.85rem;color:var(--mut);margin-top:2px}
+.rt-teacher.none{font-style:italic;opacity:.8}
+.rt-room{font-size:.78rem;font-weight:700;color:var(--text);background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:2px 9px;white-space:nowrap}
+@media(max-width:480px){.rt-slot{grid-template-columns:1fr auto;gap:4px 10px}.rt-time{grid-column:1/-1;padding-top:0}.rt-room{grid-column:2;grid-row:2}}
+@media print{.top,footer,.rt-tabs,.stats{display:none}.rt-days{grid-template-columns:1fr 1fr}.rt-day{break-inside:avoid}}

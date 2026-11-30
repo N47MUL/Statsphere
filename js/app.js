@@ -128,7 +128,7 @@ function homeCards() {
   "#/library": "Notes, slides, books and past questions for every course, organised by year and semester.",
   "#/curriculum": "All 8 semesters: every course with its type and credit, plus semester totals.",
   "#/cgpa": "Work out your semester GPA and running CGPA in a few taps.",
-  "#/routine": "Your weekly class schedule at a glance.",
+  "#/routine": "Semester-wise weekly class routine with time, room and teacher.",
   "#/topics": "Clear, exam-focused explanations with formulas and examples.",
   "#/prevq": "Past question papers for each course, ready to open.",
   "#/quizzes": "Auto-graded quizzes with instant score and explanations.",
@@ -182,11 +182,33 @@ function home() {
 }
 
 /* ---------- CLASS ROUTINE ---------- */
-function routine() {
+/* Data lives in data/routine.js. URL: #/routine/1-2 opens that semester; #/routine opens the last one you viewed. */
+function routine(p) {
+  const sems = ROUTINE.semesters;
+  let code = p && p[0];
+  if (!sems.some(s => s.code === code)) {
+    code = null;
+    try { code = localStorage.getItem("ss-routine"); } catch (e) {}
+    if (!sems.some(s => s.code === code)) code = sems[0].code;
+  } else {
+    try { localStorage.setItem("ss-routine", code); } catch (e) {}
+  }
+  const sem = sems.find(s => s.code === code);
+  const todayName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()];
+  const slots = sem.days.reduce((n, d) => n + d.slots.length, 0);
+  const courses = new Set(sem.days.flatMap(d => d.slots.map(x => x[2]))).size;
+  const noTeacher = sem.days.some(d => d.slots.some(x => !x[4]));
+  const isLab = x => /lab/i.test(x[3]);
   app.innerHTML = `<h1>🗓️ Class Routine</h1>
-  <div class="panel" style="text-align:center;padding:48px 20px"><div style="font-size:3rem">⏳</div><h2>Coming Soon</h2>
-  <p>The class routine has not been published yet. It will be added here as soon as it is available.</p>
-  <a class="btn alt" href="#/home">← Back to Home</a></div>`;
+    <p>Choose your semester to see the weekly schedule: day, time, room and course teacher.</p>
+    <div class="rt-meta"><span class="tag">${esc(ROUTINE.dept)}</span><span class="tag">Effective from ${esc(ROUTINE.effective)}</span></div>
+    <div class="tabs rt-tabs" role="tablist" aria-label="Select semester">${sems.map(s => `<a class="tab ${s.code === code ? "on" : ""}" role="tab" aria-selected="${s.code === code}" href="#/routine/${s.code}">${esc(s.short)}</a>`).join("")}</div>
+    <h2 class="rt-title">${esc(sem.label)}</h2>
+    <div class="stats cur-sum rt-sum"><div class="stat"><b>${courses}</b><span>Courses</span></div><div class="stat"><b>${slots}</b><span>Class slots / week</span></div><div class="stat"><b>${sem.days.length}</b><span>Class days</span></div></div>
+    <div class="rt-days">${sem.days.map(d => `<section class="rt-day${d.day === todayName ? " today" : ""}"><h3>${esc(d.day)}${d.day === todayName ? `<span class="rt-today">Today</span>` : ""}</h3>
+      ${d.slots.map(x => `<div class="rt-slot"><div class="rt-time">${esc(x[0])}</div><div class="rt-main"><div class="rt-code">${esc(x[2])} <span class="ty ${isLab(x) ? "ty-lab" : "ty-theory"}">${isLab(x) ? "Lab" : "Theory"}</span></div><div class="rt-name">${esc(x[3])}</div><div class="rt-teacher${x[4] ? "" : " none"}">${x[4] ? esc(x[4]) : "Teacher not given in routine"}</div></div><div class="rt-room" title="Room">${esc(x[1])}</div></div>`).join("")}</section>`).join("")}</div>
+    ${noTeacher ? `<div class="note">Teacher is shown as “not given in routine” for courses taught by other departments.</div>` : ""}
+    <p class="src">Source: ${esc(ROUTINE.university)}, ${esc(ROUTINE.dept)} class routine, effective from ${esc(ROUTINE.effective)}. Always check the department notice board for any change.</p>`;
 }
 
 /* ---------- LIBRARY ---------- */
@@ -453,7 +475,7 @@ function about() {
     ["📚","Resource Library","Course materials organised semester by semester, with Google Drive folders for every course."],
     ["📋","Curriculum","The full SUST Statistics course structure, year by year."],
     ["🧮","CGPA Calculator","Work out your semester result and CGPA in seconds."],
-    ["🗓️","Class Routine","Coming soon."],
+    ["🗓️","Class Routine","Semester-wise weekly class schedule with day, time, room and teacher."],
     ["🔍","Topic Explanations","Clear notes with graphs and animations, plus “বাংলায় বুঝি” explanations in Bangla."],
     ["❓","Previous Questions","Past exam papers from 1-1 to 4-2, semester-wise in Drive folders."],
     ["📝","Quiz","Short topic-wise quizzes to check what you have learned."],

@@ -387,3 +387,11 @@ body,.top,.card,.stat,details,.modal{transition:background-color .3s,color .3s,b
 .rt-room{font-size:.78rem;font-weight:700;color:var(--text);background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:2px 9px;white-space:nowrap}
 @media(max-width:480px){.rt-slot{grid-template-columns:1fr auto;gap:4px 10px}.rt-time{grid-column:1/-1;padding-top:0}.rt-room{grid-column:2;grid-row:2}}
 @media print{.top,footer,.rt-tabs,.stats{display:none}.rt-days{grid-template-columns:1fr 1fr}.rt-day{break-inside:avoid}}
+.imp-dates{margin:16px 0 18px;padding:16px 20px;border:2px solid var(--acc);border-left-width:8px;border-radius:14px;background:var(--notebg);box-shadow:0 2px 10px color-mix(in srgb,var(--acc) 18%,transparent)}
+.imp-dates h2{margin:0 0 10px;font-size:1.3rem;font-weight:800;color:var(--acc)}
+.imp-dates dl{margin:0;display:grid;gap:6px}
+.imp-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;font-weight:800;font-size:1.02rem}
+.imp-row dt{color:var(--text)}
+.imp-row dt::after{content:" :";float:right;color:var(--mut)}
+.imp-row dd{margin:0;color:var(--acc)}
+@media(max-width:480px){.imp-row{grid-template-columns:1fr;gap:0;margin-bottom:4px}.imp-row dt::after{content:""}}

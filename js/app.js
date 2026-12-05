@@ -201,6 +201,7 @@ function routine(p) {
   const isLab = x => /lab/i.test(x[3]);
   app.innerHTML = `<h1>🗓️ Class Routine</h1>
     <section class="imp-dates" aria-label="Important dates"><h2>📌 Important Dates</h2><dl>${(ROUTINE.dates || []).map(d => `<div class="imp-row"><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join("")}</dl></section>
+    <section class="exam-cd" aria-label="Semester final exam countdown" aria-live="off"><div id="exam-cd"></div></section>
     <p>Choose your semester to see the weekly schedule: day, time, room and course teacher.</p>
     <div class="rt-meta"><span class="tag">${esc(ROUTINE.dept)}</span><span class="tag">Effective from ${esc(ROUTINE.effective)}</span></div>
     <div class="tabs rt-tabs" role="tablist" aria-label="Select semester">${sems.map(s => `<a class="tab ${s.code === code ? "on" : ""}" role="tab" aria-selected="${s.code === code}" href="#/routine/${s.code}">${esc(s.short)}</a>`).join("")}</div>
@@ -208,8 +209,27 @@ function routine(p) {
     <div class="stats cur-sum rt-sum"><div class="stat"><b>${courses}</b><span>Courses</span></div><div class="stat"><b>${slots}</b><span>Class slots / week</span></div><div class="stat"><b>${sem.days.length}</b><span>Class days</span></div></div>
     <div class="rt-days">${sem.days.map(d => `<section class="rt-day${d.day === todayName ? " today" : ""}"><h3>${esc(d.day)}${d.day === todayName ? `<span class="rt-today">Today</span>` : ""}</h3>
       ${d.slots.map(x => `<div class="rt-slot"><div class="rt-time">${esc(x[0])}</div><div class="rt-main"><div class="rt-code">${esc(x[2])} <span class="ty ${isLab(x) ? "ty-lab" : "ty-theory"}">${isLab(x) ? "Lab" : "Theory"}</span></div><div class="rt-name">${esc(x[3])}</div><div class="rt-teacher${x[4] ? "" : " none"}">${x[4] ? esc(x[4]) : "Teacher not given in routine"}</div></div><div class="rt-room" title="Room">${esc(x[1])}</div></div>`).join("")}</section>`).join("")}</div>
-    ${noTeacher ? `<div class="note">Teacher is shown as “not given in routine” for courses taught by other departments.</div>` : ""}
-    <p class="src">Source: ${esc(ROUTINE.university)}, ${esc(ROUTINE.dept)} class routine, effective from ${esc(ROUTINE.effective)}. Always check the department notice board for any change.</p>`;
+    ${noTeacher ? `<div class="note">Teacher is shown as “not given in routine” for courses taught by other departments.</div>` : ""}`;
+  startExamCountdown();
+}
+
+let examTimer = null;
+function startExamCountdown() {
+  clearInterval(examTimer);
+  const el = document.getElementById("exam-cd");
+  if (!el) return;
+  const target = new Date(2027, 3, 27, 0, 0, 0).getTime();
+  const tick = () => {
+    const box = document.getElementById("exam-cd");
+    if (!box) { clearInterval(examTimer); return; }
+    let ms = target - Date.now();
+    if (ms <= 0) { box.innerHTML = `<span class="cd-msg">Semester final exams have started. Best of luck!</span>`; clearInterval(examTimer); return; }
+    const t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    const u = (n, l) => `<span class="cd-u"><b>${n}</b> ${l}</span>`;
+    box.innerHTML = u(d, d === 1 ? "day" : "days") + u(h, h === 1 ? "hour" : "hours") + u(m, m === 1 ? "minute" : "minutes") + u(sec, sec === 1 ? "second" : "seconds") + `<span class="cd-tail">left for semester final exam</span>`;
+  };
+  tick();
+  examTimer = setInterval(tick, 1000);
 }
 
 /* ---------- LIBRARY ---------- */

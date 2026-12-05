@@ -195,7 +195,10 @@ function routine(p) {
   }
   const sem = sems.find(s => s.code === code);
   const todayName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()];
-  const slots = sem.days.reduce((n, d) => n + d.slots.length, 0);
+  /* 1 period (50 min) = 1 hour; a slot of several periods includes the 5-min gaps between them, e.g. 9:00 – 10:45 = 2 hours */
+  const mins = t => { const m = t.trim().match(/(\d+):(\d+)/); let h = +m[1]; if (h < 8) h += 12; return h * 60 + +m[2]; };
+  const slotHours = x => { const [a, b] = x[0].split("–"); return Math.max(1, Math.round((mins(b) - mins(a) + 5) / 55)); };
+  const hours = sem.days.reduce((n, d) => n + d.slots.reduce((k, x) => k + slotHours(x), 0), 0);
   const courses = new Set(sem.days.flatMap(d => d.slots.map(x => x[2]))).size;
   const noTeacher = sem.days.some(d => d.slots.some(x => !x[4]));
   const isLab = x => /lab/i.test(x[3]);
@@ -205,7 +208,7 @@ function routine(p) {
     <div class="rt-meta"><span class="tag">${esc(ROUTINE.dept)}</span><span class="tag">Effective from ${esc(ROUTINE.effective)}</span></div>
     <div class="tabs rt-tabs" role="tablist" aria-label="Select semester">${sems.map(s => `<a class="tab ${s.code === code ? "on" : ""}" role="tab" aria-selected="${s.code === code}" href="#/routine/${s.code}">${esc(s.short)}</a>`).join("")}</div>
     <h2 class="rt-title">${esc(sem.label)}</h2>
-    <div class="stats cur-sum rt-sum"><div class="stat"><b>${courses}</b><span>Courses</span></div><div class="stat"><b>${slots}</b><span>Class slots / week</span></div><div class="stat"><b>${sem.days.length}</b><span>Class days</span></div></div>
+    <div class="stats cur-sum rt-sum"><div class="stat"><b>${courses}</b><span>Courses</span></div><div class="stat"><b>${hours}</b><span>Class hours / week</span></div><div class="stat"><b>${sem.days.length}</b><span>Class days</span></div></div>
     <div class="rt-days">${sem.days.map(d => `<section class="rt-day${d.day === todayName ? " today" : ""}"><h3>${esc(d.day)}${d.day === todayName ? `<span class="rt-today">Today</span>` : ""}</h3>
       ${d.slots.map(x => `<div class="rt-slot"><div class="rt-time">${esc(x[0])}</div><div class="rt-main"><div class="rt-code">${esc(x[2])} <span class="ty ${isLab(x) ? "ty-lab" : "ty-theory"}">${isLab(x) ? "Lab" : "Theory"}</span></div><div class="rt-name">${esc(x[3])}</div><div class="rt-teacher${x[4] ? "" : " none"}">${x[4] ? esc(x[4]) : "Teacher not given in routine"}</div></div><div class="rt-room" title="Room">${esc(x[1])}</div></div>`).join("")}</section>`).join("")}</div>
     ${noTeacher ? `<div class="note">Teacher is shown as “not given in routine” for courses taught by other departments.</div>` : ""}

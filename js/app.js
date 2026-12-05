@@ -200,8 +200,8 @@ function routine(p) {
   const noTeacher = sem.days.some(d => d.slots.some(x => !x[4]));
   const isLab = x => /lab/i.test(x[3]);
   app.innerHTML = `<h1>🗓️ Class Routine</h1>
-    <section class="imp-dates" aria-label="Important dates"><h2>📌 Important Dates</h2><dl>${(ROUTINE.dates || []).map(d => `<div class="imp-row"><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join("")}</dl></section>
-    <section class="exam-cd" aria-label="Semester final exam countdown" aria-live="off"><div id="exam-cd"></div></section>
+    <div class="rt-top"><section class="imp-dates" aria-label="Important dates"><h2>📌 Important Dates</h2><dl>${(ROUTINE.dates || []).map(d => `<div class="imp-row"><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join("")}</dl></section>
+    <section class="exam-cd" aria-label="Semester final exam countdown" aria-live="off"><div class="cd-h">⏳ Semester Final Exam</div><div id="exam-cd"></div></section></div>
     <p>Choose your semester to see the weekly schedule: day, time, room and course teacher.</p>
     <div class="rt-meta"><span class="tag">${esc(ROUTINE.dept)}</span><span class="tag">Effective from ${esc(ROUTINE.effective)}</span></div>
     <div class="tabs rt-tabs" role="tablist" aria-label="Select semester">${sems.map(s => `<a class="tab ${s.code === code ? "on" : ""}" role="tab" aria-selected="${s.code === code}" href="#/routine/${s.code}">${esc(s.short)}</a>`).join("")}</div>

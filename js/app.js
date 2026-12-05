@@ -213,7 +213,7 @@ function routine(p) {
   startExamCountdown();
 }
 
-let examTimer = null;
+var examTimer = null;
 function startExamCountdown() {
   clearInterval(examTimer);
   const el = document.getElementById("exam-cd");

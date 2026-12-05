@@ -390,8 +390,13 @@ body,.top,.card,.stat,details,.modal{transition:background-color .3s,color .3s,b
 .imp-dates{margin:16px 0 18px;padding:16px 20px;border:2px solid var(--acc);border-left-width:8px;border-radius:14px;background:var(--notebg);box-shadow:0 2px 10px color-mix(in srgb,var(--acc) 18%,transparent)}
 .imp-dates h2{margin:0 0 10px;font-size:1.3rem;font-weight:800;color:var(--acc)}
 .imp-dates dl{margin:0;display:grid;gap:6px}
-.imp-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;font-weight:800;font-size:1.02rem}
+.imp-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;font-weight:400;font-size:1.02rem}
 .imp-row dt{color:var(--text)}
 .imp-row dt::after{content:" :";float:right;color:var(--mut)}
 .imp-row dd{margin:0;color:var(--acc)}
+.exam-cd{margin:0 0 18px;padding:14px 20px;border:2px solid var(--acc);border-radius:14px;background:var(--notebg);color:var(--text)}
+#exam-cd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.cd-u b{font-size:1.5rem;color:var(--acc);font-variant-numeric:tabular-nums}
+.cd-tail{font-weight:600}
+.cd-msg{font-weight:700;color:var(--acc)}
 @media(max-width:480px){.imp-row{grid-template-columns:1fr;gap:0;margin-bottom:4px}.imp-row dt::after{content:""}}

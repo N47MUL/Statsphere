@@ -43,18 +43,18 @@
   function model(S, ph) {
     const val = (v, p) => { v = (v || "").trim(); return v ? [{ t: v }] : (ph ? [{ t: p, ph: 1 }] : []); };
     const P = (runs, o) => Object.assign({ k: "p", runs, size: 12, align: "c", after: 0 }, o || {});
-    const blank = after => P([], { after });
+    const gap = (h, w) => ({ k: "gap", h, w });
     const B = [];
     B.push(P([{ t: S.univ.trim(), b: 1, caps: 1 }], { size: 15, after: 1 }));
-    B.push(blank(6));
+    B.push(gap(4, 0.3));
     B.push({ k: "img", w: 93.75, h: 70.5, after: 5 });
     B.push(P(val(S.dept, "Department name").map(r => Object.assign(r, { b: 1 })), { size: 15, after: 8 }));
-    B.push(blank(8));
+    B.push(gap(10, 1.5));
     B.push(P([{ t: S.prefix + " ", b: 1 }].concat(val(S.topic, "Topic").map(r => Object.assign(r, { b: 1 }))), { size: 16, after: 8 }));
-    B.push(blank(8));
+    B.push(gap(10, 1.5));
     B.push(P([{ t: "Course Code: ", b: 1 }].concat(val(S.code, "Course code").map(r => Object.assign(r, { b: 1 }))), { size: 13, after: 0 }));
     B.push(P([{ t: "Course Name: ", b: 1 }].concat(val(S.cname, "Course name")), { size: 13, after: 4 }));
-    B.push(blank(4));
+    B.push(gap(10, 2));
     B.push(P([{ t: "SUBMITTED TO", b: 1 }], { after: 4 }));
     /* 1 teacher = plain lines; 2+ = bordered table, two columns (odd last cell spans both) */
     const T = S.teachers, n = T.length, cols = n === 1 ? 1 : 2, cw = CW / cols, rows = [];
@@ -70,7 +70,7 @@
     }
     if (n === 1) rows[0].cells[0].paras.forEach(q => B.push(q)); /* one teacher: plain lines, no border */
     else B.push({ k: "tbl", cols: [cw, cw], rows }); /* several teachers: bordered table */
-    B.push(blank(8));
+    B.push(gap(10, 2));
     B.push(P([{ t: "SUBMITTED BY", b: 1 }], { after: 4 }));
     const st = S.students, grp = st.length > 1;
     const yl = S.year + " Year, " + S.sem + " Semester";
@@ -80,14 +80,14 @@
       const r = [hdr];
       st.forEach((s, i) => r.push({ cells: [{ paras: [P([{ t: String(i + 1) }])] }, { paras: [P(val(s.name, "Student name"), { align: "l" })] }, { paras: [P(val(s.reg, "Registration number"))] }] }));
       B.push({ k: "tbl", cols: [40, 261.3, 150], rows: r });
-      B.push(blank(4));
+      B.push(gap(6, 0));
     } else {
       B.push(P(val(st[0].name, "Student name").map(r => Object.assign(r, { b: 1 })), { size: 13 }));
       B.push(P([{ t: "Registration No: " }].concat(val(st[0].reg, "Registration number"))));
     }
-    B.push(P([{ t: "Year and Semester: " + yl }]));
+    B.push(P([{ t: yl }]));
     B.push(P(val(S.sdept, "Department name")));
-    B.push(blank(8));
+    B.push(gap(10, 2.5));
     const dr = dateRuns(S.date);
     B.push(P([{ t: "Date of Submission: ", b: 1 }].concat(dr || (ph ? [{ t: "Date", ph: 1 }] : [])), { after: 0 }));
     return B;
@@ -128,18 +128,31 @@
     });
     return lines.length * p.size * LH;
   }
+  function rowInfo(row, cols) {
+    let ci = 0, h = 0; const cs = row.cells.map(c => {
+      const span = c.span || 1, w = cols.slice(ci, ci + span).reduce((a, b) => a + b, 0), x = cols.slice(0, ci).reduce((a, b) => a + b, 0);
+      ci += span; const ch = c.paras.reduce((a, p) => a + paraHeight(p, w - 10), 0); h = Math.max(h, ch + 5); return { c, w, x, ch };
+    }); return { cs, h };
+  }
+  /* Spread leftover page height over the flexible gaps so sections fill the page evenly and the date sits at the bottom. */
+  function resolve(B) {
+    let nat = 0, wsum = 0;
+    B.forEach(b => {
+      if (b.k === "gap") { nat += b.h; wsum += b.w; }
+      else if (b.k === "img") nat += b.h + b.after;
+      else if (b.k === "p") nat += (b.runs.length ? paraHeight(b, CW) : b.size * LH) + b.after;
+      else b.rows.forEach(r => { nat += rowInfo(r, b.cols).h; });
+    });
+    const free = PH - 56 - TOP - nat;
+    if (free <= 0 || !wsum) return B;
+    return B.map(b => b.k === "gap" ? { k: "gap", h: b.h + free * b.w / wsum, w: b.w } : b);
+  }
   function layoutPages(B, border) {
-    lost = false;
+    lost = false; B = resolve(B);
     const pages = []; let pg, y;
     const newPage = () => { pg = []; pages.push(pg); y = TOP; if (border) pg.push({ type: "rect", x: 24, y: 24, w: PW - 48, h: PH - 48, stroke: NAVY, lw: 1.5 }); };
     const lim = PH - BOT;
     newPage();
-    const rowInfo = (row, cols) => {
-      let ci = 0, h = 0; const cs = row.cells.map(c => {
-        const span = c.span || 1, w = cols.slice(ci, ci + span).reduce((a, b) => a + b, 0), x = cols.slice(0, ci).reduce((a, b) => a + b, 0);
-        ci += span; const ch = c.paras.reduce((a, p) => a + paraHeight(p, w - 10), 0); h = Math.max(h, ch + 5); return { c, w, x, ch };
-      }); return { cs, h };
-    };
     const emitRow = (row, cols, ri) => {
       ri.cs.forEach(q => {
         const x = ML + (CW - cols.reduce((a, b) => a + b, 0)) / 2 + q.x;
@@ -150,7 +163,8 @@
       y += ri.h;
     };
     B.forEach(b => {
-      if (b.k === "p") { const hh = b.runs.length ? paraHeight(b, CW) : b.size * LH; if (y + hh > lim && y > TOP) newPage(); emitPara(pg, b, ML, CW, y); y += hh + b.after; }
+      if (b.k === "gap") { if (y > TOP) y += b.h; }
+      else if (b.k === "p") { const hh = b.runs.length ? paraHeight(b, CW) : b.size * LH; if (y + hh > lim && y > TOP) newPage(); emitPara(pg, b, ML, CW, y); y += hh + b.after; }
       else if (b.k === "img") { if (y + b.h > lim && y > TOP) newPage(); pg.push({ type: "img", x: ML + (CW - b.w) / 2, y, w: b.w, h: b.h }); y += b.h + b.after; }
       else {
         let hdr = null;
@@ -245,12 +259,11 @@
     const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
     const emu = pt => Math.round(pt * 12700);
     const imgXml = b => `<w:p><w:pPr><w:spacing w:before="0" w:after="${tw20(b.after)}"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${emu(b.w)}" cy="${emu(b.h)}"/><wp:docPr id="1" name="logo" descr="Shahjalal University of Science and Technology logo"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="logo.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-    let body = "", prevTbl = false;
+    let body = ""; B = resolve(B);
     B.forEach(b => {
-      if (b.k === "tbl") { body += tblXml(b); prevTbl = true; return; }
-      if (prevTbl && b.k === "p" && !b.runs.length) { /* keep: empty paragraph separates tables from what follows */ }
-      prevTbl = false;
-      body += b.k === "img" ? imgXml(b) : paraXml(b);
+      if (b.k === "tbl") body += tblXml(b);
+      else if (b.k === "gap") body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${tw20(b.h)}" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`;
+      else body += b.k === "img" ? imgXml(b) : paraXml(b);
     });
     const bdr = border ? `<w:pgBorders w:offsetFrom="page">${["top", "left", "bottom", "right"].map(s => `<w:${s} w:val="single" w:sz="12" w:space="24" w:color="${NAVY}"/>`).join("")}</w:pgBorders>` : "";
     const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1440" w:bottom="630" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>${bdr}</w:sectPr></w:body></w:document>`;

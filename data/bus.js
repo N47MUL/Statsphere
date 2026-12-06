@@ -5,11 +5,11 @@
 const BUS = {
   effective: "26 July 2026",
   notes: [
-    "Where a trip has no campus departure time, the bus starts from the pick-up point shown and ends at Campus.",
-    "Roster may be changed at any time by the office.",
-    "Two buses leave Chowhatta for campus at 5:40 PM and alternately run the 7:10 PM and 8:10 PM trips.",
-    "Library route: Campus → Ambarkhana → Chowhatta → Rikabi Bazar → Subid Bazar → Campus."
+    ["ℹ️", "Where a trip has no campus departure time, the bus starts from the pick-up point shown and ends at Campus."],
+    ["🕔", "Two buses leave Chowhatta for campus at 5:40 PM and alternately run the 7:10 PM and 8:10 PM trips."],
+    ["⚠️", "Roster may be changed at any time by the office."]
   ],
+  library: ["Campus", "Ambarkhana", "Chowhatta", "Rikabi Bazar", "Subid Bazar", "Campus"],
   buses: [
   {
     "name": "Double-Decker 1",

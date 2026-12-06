@@ -434,3 +434,28 @@ body,.top,.card,.stat,details,.modal{transition:background-color .3s,color .3s,b
 .bus-libr{color:var(--mut);font-size:.92rem}
 .bus-arr{color:var(--acc2);font-weight:700}
 .bus-eff{margin-top:12px;color:var(--mut);font-size:.85rem;text-align:center}
+
+/* ---------- COVER PAGE ---------- */
+.cv-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.cv-form{margin:0}.cv-form h3{margin:18px 0 6px;color:var(--acc);font-family:Cambria,Georgia,serif}
+.cv-l{display:block;font-size:.88rem;font-weight:600;color:var(--mut);margin:8px 0 0}
+.cv-l small{font-weight:400}
+.cv-in{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;font-weight:400;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.cv-in:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+textarea.cv-in{resize:vertical;line-height:1.4}
+.cv-row{display:flex;gap:10px;align-items:flex-end}.cv-g{flex:1 1 0;min-width:0}
+.cv-box{border:1px dashed var(--line);border-radius:10px;padding:2px 10px 10px;margin:8px 0}
+.cv-x{flex:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--bad);font-size:1.3rem;cursor:pointer}
+.cv-add{font-size:.9rem;padding:6px 12px;margin-top:8px}
+.cv-hint{font-size:.82rem;color:var(--mut);margin:8px 0 0}
+.cv-seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.cv-seg button{flex:1;padding:10px 8px;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
+.cv-seg button.on{background:var(--acc);color:#fff}
+:root[data-theme=dark] .cv-seg button.on{color:#06202f}
+.cv-act{display:flex;flex-wrap:wrap;margin-top:16px}
+.cv-prev{position:sticky;top:76px}
+.cv-pages{display:flex;flex-direction:column;gap:16px}
+.cv-pg{background:#fff;box-shadow:var(--shadow);border:1px solid var(--line)}
+.cv-svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.cv-wrap{grid-template-columns:minmax(0,1fr)}.cv-prev{position:static}.cv-pages{max-width:520px;margin:0 auto;width:100%}}
+@media(max-width:420px){.cv-row{flex-wrap:wrap}.cv-g{flex-basis:100%}.cv-act .btn{flex:1 1 100%;text-align:center}}

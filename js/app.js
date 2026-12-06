@@ -47,7 +47,7 @@ function siteCounts() {
 }
 
 const routes = {
-  home, library, curriculum, cgpa, routine, topics, prevq, quizzes, mocks, practice, about,
+  home, library, curriculum, cgpa, routine, bus, topics, prevq, quizzes, mocks, practice, about,
 };
 
 function router() {
@@ -129,6 +129,7 @@ function homeCards() {
   "#/curriculum": "All 8 semesters: every course with its type and credit, plus semester totals.",
   "#/cgpa": "Work out your semester GPA and running CGPA in a few taps.",
   "#/routine": "Semester-wise weekly class routine with time, room and teacher.",
+  "#/bus": "University bus timings grouped by hour, with routes and pick-up points.",
   "#/topics": "Clear, exam-focused explanations with formulas and examples.",
   "#/prevq": "Past question papers for each course, ready to open.",
   "#/quizzes": "Auto-graded quizzes with instant score and explanations.",
@@ -179,6 +180,34 @@ function home() {
     });
   }
   document.addEventListener("pointerup", () => app.querySelectorAll(".press").forEach(el => el.classList.remove("press")), { once: true });
+}
+
+/* ---------- BUS SCHEDULE ---------- */
+/* Data lives in data/bus.js. Trips are grouped by hour of the day; URL: #/bus/morning | afternoon | evening | all. */
+function bus(p) {
+  const PERIODS = [["all", "All day"], ["morning", "Morning"], ["afternoon", "Afternoon"], ["evening", "Evening & night"]];
+  let per = p && p[0]; if (!PERIODS.some(x => x[0] === per)) per = "all";
+  const mins = (t, am) => { const [h, m] = t.split(":").map(Number); return (am ? h : (h < 8 ? h + 12 : h === 12 ? 12 : h + 12)) * 60 + m; };
+  const fmt = t => { const h = Math.floor(t / 60), m = t % 60; return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+  const hourLbl = h => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+  const trips = [];
+  BUS.buses.forEach(b => b.trips.forEach(x => {
+    const [slot, campus, start, from, route] = x, morning = slot === "Morning";
+    if (start) trips.push({ t: mins(start, true), b, kind: "pick", from, route, campus: campus ? fmt(mins(campus, true)) : "" });
+    else trips.push({ t: mins(campus, morning), b, kind: "dep", route, slot });
+  }));
+  const group = x => x.t < 12 * 60 ? "morning" : x.t < 16 * 60 ? "afternoon" : "evening";
+  const list = trips.filter(x => per === "all" || group(x) === per).sort((a, c) => a.t - c.t || a.b.name.localeCompare(c.b.name, undefined, { numeric: true }));
+  const hours = [...new Set(list.map(x => Math.floor(x.t / 60)))];
+  app.innerHTML = `<h1>🚌 Bus Schedule</h1>
+    <p>Find your bus by time. Each hour lists the buses running then: <b>Pick-up</b> trips start at a stop and go to campus, <b>Campus</b> trips leave campus.</p>
+    <div class="rt-meta"><span class="tag">SUST</span><span class="tag">Effective from ${esc(BUS.effective)}</span></div>
+    <div class="tabs" role="tablist" aria-label="Part of the day">${PERIODS.map(x => `<a class="tab ${x[0] === per ? "on" : ""}" role="tab" aria-selected="${x[0] === per}" href="#/bus/${x[0]}">${x[1]}</a>`).join("")}</div>
+    <div class="bus-hours">${hours.map(h => { const g = list.filter(x => Math.floor(x.t / 60) === h); return `<section class="bus-hour"><h2>${hourLbl(h)}<span class="bus-n">${g.length} bus${g.length > 1 ? "es" : ""}</span></h2>
+      ${g.map(x => `<details class="bus-trip"><summary><span class="bus-time">${fmt(x.t)}</span><span class="bus-who"><b>${esc(x.b.name)}</b><small>${esc(x.b.type)}</small></span><span class="ty ${x.kind === "pick" ? "ty-theory" : "ty-lab"}">${x.kind === "pick" ? "Pick-up: " + esc(x.from) : "From Campus"}</span></summary>
+        <p class="bus-route">${esc(x.route)}</p>${x.campus ? `<p class="bus-sub">Bus leaves campus at ${x.campus} for this pick-up.</p>` : ""}</details>`).join("")}</section>`; }).join("")}</div>
+    <div class="note">${BUS.notes.map(esc).join("<br>")}</div>
+    <p class="src">Source: SUST Combined Bus Schedule, effective from ${esc(BUS.effective)}. Always check the official notice for changes.</p>`;
 }
 
 /* ---------- CLASS ROUTINE ---------- */

@@ -285,13 +285,14 @@ body.is-home main .hero h1 span{background:linear-gradient(90deg,#0ea5e9,#2563eb
 /* desktop: logo + theme toggle on top, nav in two balanced rows (7 + 6) below */
 .nbreak{display:none}
 @media(min-width:1366px){
-  .top{flex-wrap:nowrap;gap:6px;padding:8px 10px}
-  .brand{flex:none;margin-right:auto;gap:8px}
+  .top{flex-wrap:nowrap;gap:6px;padding:8px 8px}
+  .brand{flex:none;margin-right:6px;gap:8px}
   .brand b{font-size:.98rem}.brand small{font-size:.5rem;letter-spacing:.2em}
   .logo{width:34px;height:34px;font-size:1.2rem;border-radius:10px}
   #menuBtn{display:none}
   #themeBtn{order:3;flex:none;padding:4px 8px}
-  #nav{display:flex;flex-wrap:nowrap;gap:2px;order:2;margin:0;padding:0;flex:none}
+  #nav{display:flex;flex-wrap:nowrap;gap:3px;order:2;margin:0;padding:0;flex:1 1 auto}
+  #nav a{flex:1 1 auto;justify-content:center}
   .nbreak{display:none}
   #nav a{display:inline-flex;align-items:center;padding:3px 4px;gap:2px;font-size:.65rem;white-space:nowrap;border-radius:10px;background:var(--card);border:1px solid var(--line)}
   #nav a i{display:inline-flex;align-items:center;font-size:.8rem}
@@ -300,10 +301,14 @@ body.is-home main .hero h1 span{background:linear-gradient(90deg,#0ea5e9,#2563eb
   :root[data-theme=dark] #nav a:hover{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc)}
   #nav a.on,#nav a.on:hover{border-color:transparent}
 }
-@media(min-width:1580px){#nav a{padding:5px 6px;font-size:.74rem}#nav a i svg{width:14px;height:14px}.brand small{font-size:.62rem;letter-spacing:.25em}.brand b{font-size:1.2rem}.logo{width:38px;height:38px}}
-@media(min-width:1700px){#nav a{padding:6px 8px;font-size:.78rem;gap:4px}#nav a i svg{width:16px;height:16px}}
-@media(min-width:1850px){#nav a{padding:6px 10px;font-size:.82rem;gap:5px}#nav a i svg{width:17px;height:17px}#nav{gap:4px}}
-@media(min-width:1900px){#nav a{padding:6px 11px;font-size:.84rem}#nav{gap:5px}}
+@media(min-width:1366px){
+  :root{--nv:calc(100vw - 1366px)}
+  #nav a{font-size:clamp(10.4px,calc(10.4px + var(--nv)*.0066),15px);padding:clamp(3px,calc(3px + var(--nv)*.007),8px) clamp(4px,calc(4px + var(--nv)*.009),10px);gap:clamp(2px,calc(2px + var(--nv)*.005),6px)}
+  #nav a i svg{width:clamp(11px,calc(11px + var(--nv)*.009),18px);height:clamp(11px,calc(11px + var(--nv)*.009),18px)}
+  .brand small{font-size:clamp(.5rem,calc(.5rem + var(--nv)*.0002),.64rem);letter-spacing:.22em}
+  .brand b{font-size:clamp(.98rem,calc(.98rem + var(--nv)*.0004),1.2rem)}
+  .logo{width:clamp(30px,calc(30px + var(--nv)*.015),38px);height:clamp(30px,calc(30px + var(--nv)*.015),38px)}
+}
 @media(max-width:1365px){
   .top{flex-wrap:wrap}
   #menuBtn{display:block}
@@ -484,3 +489,5 @@ textarea.cv-in{resize:vertical;line-height:1.4}
 
 /* home cards: 4 per row on desktop (12 cards = 3 even rows) */
 @media(min-width:1100px){body.is-home .homegrid{grid-template-columns:repeat(4,1fr);gap:16px}body.is-home .homegrid .card{padding:18px}body.is-home .homegrid .card p{font-size:.92rem}}
+
+@media(min-width:1366px){body.is-home main .hero .chart{height:90%;margin-bottom:2.5%}}

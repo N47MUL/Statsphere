@@ -40,14 +40,15 @@
     const d = +m[3], o = ordinal(d);
     return [{ t: String(d) }, { t: o.slice(String(d).length), sup: 1 }, { t: " " + MON[+m[2] - 1] + " " + m[1] }];
   }
-  function model(S, ph) {
+  function model(S, ph, sc, compact) {
+    sc = sc || 1;
     const val = (v, p) => { v = (v || "").trim(); return v ? [{ t: v }] : (ph ? [{ t: p, ph: 1 }] : []); };
-    const P = (runs, o) => Object.assign({ k: "p", runs, size: 12, align: "c", after: 0 }, o || {});
-    const gap = (h, w) => ({ k: "gap", h, w });
+    const P = (runs, o) => { const q = Object.assign({ k: "p", runs, size: 12, align: "c", after: 0 }, o || {}); q.size = Math.round(q.size * sc * 2) / 2; q.after *= sc; return q; };
+    const gap = (h, w) => ({ k: "gap", h: h * sc, w });
     const B = [];
     B.push(P([{ t: S.univ.trim(), b: 1, caps: 1 }], { size: 15, after: 1 }));
     B.push(gap(4, 0.3));
-    B.push({ k: "img", w: 93.75, h: 70.5, after: 5 });
+    B.push({ k: "img", w: 93.75 * sc, h: 70.5 * sc, after: 5 * sc });
     B.push(P(val(S.dept, "Department name").map(r => Object.assign(r, { b: 1 })), { size: 15, after: 8 }));
     B.push(gap(10, 1.5));
     B.push(P([{ t: S.prefix + " ", b: 1 }].concat(val(S.topic, "Topic").map(r => Object.assign(r, { b: 1 }))), { size: 16, after: 8 }));
@@ -76,10 +77,18 @@
     const yl = S.year + " Year, " + S.sem + " Semester";
     if (grp) {
       if ((S.group || "").trim()) B.push(P([{ t: "(" + S.group.trim() + ")", b: 1 }], { size: 11, after: 4 }));
-      const hdr = { hdr: 1, cells: [{ paras: [P([{ t: "SL", b: 1 }])], fill: "D9D9D9" }, { paras: [P([{ t: "Name", b: 1 }], { align: "l" })], fill: "D9D9D9" }, { paras: [P([{ t: "Registration number", b: 1 }])], fill: "D9D9D9" }] };
-      const r = [hdr];
-      st.forEach((s, i) => r.push({ cells: [{ paras: [P([{ t: String(i + 1) }])] }, { paras: [P(val(s.name, "Student name"), { align: "l" })] }, { paras: [P(val(s.reg, "Registration number"))] }] }));
-      B.push({ k: "tbl", cols: [40, 261.3, 150], rows: r });
+      const H = (t, a) => ({ paras: [P([{ t, b: 1 }], a ? { align: "l" } : {})], fill: "D9D9D9" });
+      const cell = (t, a) => ({ paras: [P(t, a ? { align: "l" } : {})] });
+      const row = i => { const s = st[i]; return s ? [cell([{ t: String(i + 1) }]), cell(val(s.name, "Student name"), 1), cell(val(s.reg, compact ? "Reg. no." : "Registration number"))] : [cell([]), cell([], 1), cell([])]; };
+      if (compact) { /* many students: two side-by-side lists so the cover stays on one page */
+        const half = Math.ceil(st.length / 2), r = [{ hdr: 1, cells: [H("SL"), H("Name", 1), H("Reg. no."), H("SL"), H("Name", 1), H("Reg. no.")] }];
+        for (let i = 0; i < half; i++) r.push({ cells: row(i).concat(row(i + half)) });
+        B.push({ k: "tbl", cols: [24, 108, 93.65, 24, 108, 93.65], rows: r });
+      } else {
+        const r = [{ hdr: 1, cells: [H("SL"), H("Name", 1), H("Registration number")] }];
+        st.forEach((_, i) => r.push({ cells: row(i) }));
+        B.push({ k: "tbl", cols: [40, 261.3, 150], rows: r });
+      }
       B.push(gap(6, 0));
     } else {
       B.push(P(val(st[0].name, "Student name").map(r => Object.assign(r, { b: 1 })), { size: 13 }));
@@ -135,7 +144,7 @@
     }); return { cs, h };
   }
   /* Spread leftover page height over the flexible gaps so sections fill the page evenly and the date sits at the bottom. */
-  function resolve(B) {
+  function natural(B) {
     let nat = 0, wsum = 0;
     B.forEach(b => {
       if (b.k === "gap") { nat += b.h; wsum += b.w; }
@@ -143,6 +152,19 @@
       else if (b.k === "p") nat += (b.runs.length ? paraHeight(b, CW) : b.size * LH) + b.after;
       else b.rows.forEach(r => { nat += rowInfo(r, b.cols).h; });
     });
+    return [nat, wsum];
+  }
+  /* The cover always fits ONE page: shrink text/spacing step by step; for large groups switch to a two-column student list. */
+  function fitModel(S, ph) {
+    const many = S.students.length > 14, tries = [];
+    if (!many) for (let k = 1; k >= 0.75; k -= 0.05) tries.push([k, false]);
+    for (let k = 1; k >= 0.55; k -= 0.05) tries.push([k, true]);
+    let B;
+    for (const [k, c] of tries) { B = model(S, ph, k, c); if (natural(B)[0] <= PH - 56 - TOP) break; }
+    return B;
+  }
+  function resolve(B) {
+    const [nat, wsum] = natural(B);
     const free = PH - 56 - TOP - nat;
     if (free <= 0 || !wsum) return B;
     return B.map(b => b.k === "gap" ? { k: "gap", h: b.h + free * b.w / wsum, w: b.w } : b);
@@ -299,7 +321,7 @@
   }
 
   /* ---- page ---- */
-  window.coverPage = { model, layoutPages, pdfBytes, docxFiles, zip, DEF };
+  window.coverPage = { model, fitModel, layoutPages, pdfBytes, docxFiles, zip, DEF };
   window.cover = function () {
     const app = document.getElementById("app");
     let S = DEF();
@@ -310,7 +332,7 @@
         <label class="cv-l">Designation and affiliation <small>(one line each)</small><textarea class="cv-in" rows="3" data-t="${i}" data-k="aff">${esc(t.aff)}</textarea></label></div>`).join("")}
       ${S.teachers.length < 4 ? '<button type="button" class="btn alt cv-add" id="cvAddT">+ Add another teacher</button>' : ""}</div>`;
     const slist = () => `<div id="cvS">${S.students.map((s, i) => `<div class="cv-row"><label class="cv-l cv-g">${i === 0 ? "Student name" : "Student " + (i + 1)}<input class="cv-in" data-s="${i}" data-k="name" value="${esc(s.name)}" placeholder="Full name" autocomplete="off"></label><label class="cv-l cv-g">Registration number<input class="cv-in" data-s="${i}" data-k="reg" value="${esc(s.reg)}" inputmode="numeric" placeholder="e.g. 2022134075" autocomplete="off"></label>${S.students.length > 1 ? `<button type="button" class="cv-x" data-rs="${i}" aria-label="Remove student ${i + 1}">×</button>` : ""}</div>`).join("")}
-      ${S.students.length < 20 ? '<button type="button" class="btn alt cv-add" id="cvAddS">+ Add another student (group)</button>' : ""}
+      ${S.students.length < 40 ? '<button type="button" class="btn alt cv-add" id="cvAddS">+ Add another student (group)</button>' : ""}
       ${S.students.length > 1 ? `<label class="cv-l">Group name / number <small>(optional)</small><input class="cv-in" id="cvGroup" value="${esc(S.group)}" placeholder="e.g. Group 06"></label>` : '<p class="cv-hint">One student prints as plain lines. Add more students and the cover switches to a group table, like the sample.</p>'}</div>`;
     app.innerHTML = `<h1>${typeof navIco === "function" && navIco("cover") ? navIco("cover") : "📄"} Cover Page</h1>
       <p>Fill in the form and your assignment cover page appears next to the form (below it on phones). Download it as <b>DOCX</b> (editable in Word) or <b>PDF</b>. Everything stays on your device.</p>
@@ -335,12 +357,12 @@
       <div class="cv-prev"><div class="cv-pages" id="cvPrev" aria-live="polite"></div></div></div>`;
     const prev = document.getElementById("cvPrev"), note = document.getElementById("cvNote");
     let raf = 0;
-    const build = ph => { const B = model(S, ph); return { B, pages: layoutPages(B, S.border) }; };
+    const build = ph => { const B = fitModel(S, ph); return { B, pages: layoutPages(B, S.border) }; };
     function draw() {
       raf = 0; const r = build(true);
       prev.innerHTML = r.pages.map((pg, i) => `<div class="cv-pg">${svgPage(pg, i, r.pages.length)}</div>`).join("");
       const bad = lost; build(false);
-      note.textContent = (bad ? "Some characters (for example Bangla) can't be shown in the PDF, which uses English letters only. Use the DOCX for those. " : "") + (r.pages.length > 1 ? "This cover runs over " + r.pages.length + " pages; remove students or shorten text to fit one page." : "");
+      note.textContent = (bad ? "Some characters (for example Bangla) can't be shown in the PDF, which uses English letters only. Use the DOCX for those. " : "");
     }
     const upd = () => { save(); if (!raf) raf = requestAnimationFrame(draw); };
     const form = document.getElementById("cvForm");
@@ -366,7 +388,7 @@
       if (redo) { document.getElementById("cvTL").innerHTML = tlist(); document.getElementById("cvSL").innerHTML = slist(); upd(); }
     });
     const stamp = () => (S.code || "cover").trim().replace(/[^\w\-]+/g, "_");
-    document.getElementById("cvDocx").onclick = () => { const B = model(S, false); download(zip(docxFiles(B, S.border)), "Cover_Page_" + stamp() + ".docx"); };
+    document.getElementById("cvDocx").onclick = () => { const B = fitModel(S, false); download(zip(docxFiles(B, S.border)), "Cover_Page_" + stamp() + ".docx"); };
     document.getElementById("cvPdf").onclick = () => { const r = build(false); download(new Blob([pdfBytes(r.pages, (S.prefix + " " + S.topic).trim())], { type: "application/pdf" }), "Cover_Page_" + stamp() + ".pdf"); };
     document.getElementById("cvReset").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} cover(); };
     draw();

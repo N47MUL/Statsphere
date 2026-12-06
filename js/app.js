@@ -51,6 +51,7 @@ const routes = {
 };
 
 function router() {
+  setHH();
   clearInterval(timerHandle);
   const parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
   const fn = routes[parts[0]] || home;
@@ -62,6 +63,8 @@ function router() {
   try { addSearch(parts); } catch (e) { console.error(e); }
   window.scrollTo(0, 0);
 }
+function setHH(){const t=document.querySelector(".top");if(t)document.documentElement.style.setProperty("--hh",t.offsetHeight+"px")}
+window.addEventListener("resize", setHH);window.addEventListener("load", setHH);
 window.addEventListener("hashchange", router);
 router();
 

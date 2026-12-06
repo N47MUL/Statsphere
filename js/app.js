@@ -47,7 +47,7 @@ function siteCounts() {
 }
 
 const routes = {
-  home, library, curriculum, cgpa, routine, bus, topics, prevq, quizzes, mocks, practice, about,
+  home, library, curriculum, cgpa, routine, bus, cover, topics, prevq, quizzes, mocks, practice, about,
 };
 
 function router() {
@@ -130,6 +130,7 @@ function homeCards() {
   "#/cgpa": "Work out your semester GPA and running CGPA in a few taps.",
   "#/routine": "Semester-wise weekly class routine with time, room and teacher.",
   "#/bus": "University bus timings grouped by hour, with routes and pick-up points.",
+  "#/cover": "Fill in a form and download an assignment cover page as DOCX or PDF.",
   "#/topics": "Clear, exam-focused explanations with formulas and examples.",
   "#/prevq": "Past question papers for each course, ready to open.",
   "#/quizzes": "Auto-graded quizzes with instant score and explanations.",

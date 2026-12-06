@@ -56,7 +56,7 @@
     B.push(P([{ t: "Course Name: ", b: 1 }].concat(val(S.cname, "Course name")), { size: 13, after: 4 }));
     B.push(blank(4));
     B.push(P([{ t: "SUBMITTED TO", b: 1 }], { after: 4 }));
-    /* teachers table: 1 teacher = one wide cell, otherwise two columns (odd last cell spans both) */
+    /* 1 teacher = plain lines; 2+ = bordered table, two columns (odd last cell spans both) */
     const T = S.teachers, n = T.length, cols = n === 1 ? 1 : 2, cw = CW / cols, rows = [];
     for (let i = 0; i < n; i += cols) {
       const cells = [];
@@ -68,7 +68,8 @@
       }
       rows.push({ cells });
     }
-    B.push({ k: "tbl", cols: cols === 1 ? [CW] : [cw, cw], rows });
+    if (n === 1) rows[0].cells[0].paras.forEach(q => B.push(q)); /* one teacher: plain lines, no border */
+    else B.push({ k: "tbl", cols: [cw, cw], rows }); /* several teachers: bordered table */
     B.push(blank(8));
     B.push(P([{ t: "SUBMITTED BY", b: 1 }], { after: 4 }));
     const st = S.students, grp = st.length > 1;

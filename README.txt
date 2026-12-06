@@ -15,6 +15,6 @@ TOPIC-WISE QUIZZES: data/quiz-*.js (QZ array). Each topic has 20 questions: 8 MC
  Fill-in row: ["sentence with ___","answer|alternative answer","explanation"]  (answers are matched ignoring case, spaces and punctuation)
 Semester grouping: data/course-map.js (course id -> semester). Course clip-art icons: js/courseart.js. Styles: css/quiz.css.
 
-CACHE-BUSTING (IMPORTANT): every script/stylesheet in index.html ends with ?v=VERSION (currently 20261207h). On EVERY upload, open index.html and Find & Replace the old version with a new one (e.g. 20261126a -> 20261201a) so browsers don't show stale files. Upload index.html together with the changed files.
+CACHE-BUSTING (IMPORTANT): every script/stylesheet in index.html ends with ?v=VERSION (currently 20261207i). On EVERY upload, open index.html and Find & Replace the old version with a new one (e.g. 20261126a -> 20261201a) so browsers don't show stale files. Upload index.html together with the changed files.
 
 COVER PAGE: #/cover. js/cover.js builds the cover (live SVG preview, PDF and DOCX written in the browser, no libraries). Logo + font widths: data/cover.js. PDF uses built-in Times (English letters only); DOCX supports any text.

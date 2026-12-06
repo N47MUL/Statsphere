@@ -14,7 +14,7 @@
     border: true, univ: "Shahjalal University of Science and Technology", dept: "Department of Statistics",
     prefix: PREFIXES[0], topic: "", code: "", cname: "",
     teachers: [{ name: "", aff: "Professor\nDepartment of Statistics\nShahjalal University of Science and Technology" }],
-    students: [{ name: "", reg: "" }], group: "", year: "3rd", sem: "1st", sdept: "Department of Statistics",
+    students: [{ name: "", reg: "" }], group: "", year: "3rd", sem: "1st", sdept: "Department of Statistics", session: "",
     date: new Date().toISOString().slice(0, 10)
   });
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -95,6 +95,7 @@
       B.push(P([{ t: "Registration No: " }].concat(val(st[0].reg, "Registration number"))));
     }
     B.push(P([{ t: yl }]));
+    { const sv = (S.session || "").trim(); B.push(P(sv ? [{ t: "Session: " + sv }] : (ph ? [{ t: "Session: 2021-22", ph: 1 }] : []))); }
     B.push(P(val(S.sdept, "Department name")));
     B.push(gap(10, 2.5));
     const dr = dateRuns(S.date);
@@ -349,6 +350,7 @@
         <h3>Submitted to</h3><div id="cvTL">${tlist()}</div>
         <h3>Submitted by</h3><div id="cvSL">${slist()}</div>
         <div class="cv-row"><label class="cv-l cv-g">Year${sel("cvYear", YEARS, S.year)}</label><label class="cv-l cv-g">Semester${sel("cvSem", SEMS, S.sem)}</label></div>
+        <label class="cv-l">Session<input class="cv-in" data-f="session" value="${esc(S.session)}" placeholder="e.g. 2021-22" autocomplete="off"></label>
         <label class="cv-l">Student department<input class="cv-in" data-f="sdept" value="${esc(S.sdept)}"></label>
         <label class="cv-l">Date of submission<input class="cv-in" type="date" data-f="date" value="${esc(S.date)}"></label>
         <div class="cv-act"><button type="button" class="btn" id="cvDocx">⬇ Download DOCX</button><button type="button" class="btn" id="cvPdf">⬇ Download PDF</button><button type="button" class="btn alt" id="cvReset">Reset form</button></div>

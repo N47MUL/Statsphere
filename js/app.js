@@ -204,8 +204,8 @@ function bus(p) {
     <div class="rt-meta"><span class="tag">SUST</span><span class="tag">Effective from ${esc(BUS.effective)}</span></div>
     <div class="tabs" role="tablist" aria-label="Part of the day">${PERIODS.map(x => `<a class="tab ${x[0] === per ? "on" : ""}" role="tab" aria-selected="${x[0] === per}" href="#/bus/${x[0]}">${x[1]}</a>`).join("")}</div>
     <div class="bus-hours">${hours.map(h => { const g = list.filter(x => Math.floor(x.t / 60) === h); return `<section class="bus-hour"><h2>${hourLbl(h)}<span class="bus-n">${g.length} bus${g.length > 1 ? "es" : ""}</span></h2>
-      ${g.map(x => `<details class="bus-trip"><summary><span class="bus-time">${fmt(x.t)}</span><span class="bus-who"><b>${esc(x.b.name)}</b><small>${esc(x.b.type)}</small></span><span class="ty ${x.kind === "pick" ? "ty-theory" : "ty-lab"}">${x.kind === "pick" ? "Pick-up: " + esc(x.from) : "From Campus"}</span></summary>
-        <p class="bus-route">${esc(x.route)}</p>${x.campus ? `<p class="bus-sub">Bus leaves campus at ${x.campus} for this pick-up.</p>` : ""}</details>`).join("")}</section>`; }).join("")}</div>
+      ${g.map(x => `<div class="bus-trip"><div class="bus-head"><span class="bus-time">${fmt(x.t)}</span><span class="bus-who"><b>${esc(x.b.name)}</b><small>${esc(x.b.type)}</small></span><span class="ty ${x.kind === "pick" ? "ty-theory" : "ty-lab"}">${x.kind === "pick" ? "Pick-up: " + esc(x.from) : "From Campus"}</span></div>
+        <p class="bus-route">${esc(x.route)}</p>${x.campus ? `<p class="bus-sub">Bus leaves campus at ${x.campus} for this pick-up.</p>` : ""}</div>`).join("")}</section>`; }).join("")}</div>
     <div class="note">${BUS.notes.map(esc).join("<br>")}</div>
     <p class="src">Source: SUST Combined Bus Schedule, effective from ${esc(BUS.effective)}. Always check the official notice for changes.</p>`;
 }

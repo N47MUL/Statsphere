@@ -211,7 +211,7 @@ function bus(p) {
         <p class="bus-route">${esc(x.route)}</p>${x.campus ? `<p class="bus-sub">Bus leaves campus at ${x.campus} for this pick-up.</p>` : ""}</div>`).join("")}</section>`; }).join("")}</div>
     <section class="bus-notes" aria-label="Important notes"><h2>📌 Important Notes</h2>
       <ul>${BUS.notes.map(n => `<li><span class="bn-ico" aria-hidden="true">${n[0]}</span><span>${esc(n[1]).replace(/(\d{1,2}:\d{2} [AP]M)/g, "<b>$1</b>")}</span></li>`).join("")}</ul>
-      <div class="bus-lib"><span class="bn-ico" aria-hidden="true">📚</span><div><b>Library route</b><div class="bus-libr">${BUS.library.map(esc).join('<span class="bus-arr"> → </span>')}</div></div></div>
+      ${BUS.library.length ? `<div class="bus-lib"><span class="bn-ico" aria-hidden="true">📚</span><div><b>Library route</b><div class="bus-libr">${BUS.library.map(esc).join('<span class="bus-arr"> → </span>')}</div></div></div>` : ""}
       <div class="bus-eff">Schedule effective from <b>${esc(BUS.effective)}</b></div></section>`;
 }
 
